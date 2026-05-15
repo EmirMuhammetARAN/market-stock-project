@@ -1,0 +1,207 @@
+﻿@model List<ProductManagement.Models.Product>
+@{
+    ViewData["Title"] = "Ürünler";
+}
+
+<div class="row mb-4 align-items-center">
+    <div class="col">
+        <h2 class="fw-bold" style="color: var(--gazi-navy);">Yönetim Paneli & Dashboard</h2>
+        <p class="text-muted">Dükkanınızın genel durumu ve envanter özeti.</p>
+    </div>
+    @if (Context.Session.GetString("Role") == "ADMIN")
+    {
+        <div class="col-auto">
+            <a asp-action="Create" class="btn btn-gazi-primary px-4 py-2 shadow-sm">
+                <i class="bi bi-plus-circle me-2"></i> Yeni Ürün Tanımla
+            </a>
+        </div>
+    }
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4">
+        <div class="card stat-card p-4">
+            <div class="d-flex align-items-center">
+                <div class="stat-icon bg-light text-navy me-3"><i class="bi bi-box-seam"></i></div>
+                <div>
+                    <h6 class="text-muted small mb-0">Toplam Çeşit Ürün</h6>
+                    <h2 class="fw-bold mb-0" style="color: var(--gazi-navy);">@ViewBag.TotalCount</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card p-4" style="border-left: 5px solid #d9534f;">
+            <div class="d-flex align-items-center">
+                <div class="stat-icon bg-danger bg-opacity-10 text-danger me-3"><i
+                    class="bi bi-exclamation-triangle"></i></div>
+                    <div>
+                        <h6 class="text-muted small mb-0">Kritik Stok Seviyesi</h6>
+                        <h2 class="fw-bold mb-0 text-danger">@ViewBag.CriticalCount</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card p-4" style="border-left: 5px solid #f0ad4e;">
+                <div class="d-flex align-items-center">
+                    <div class="stat-icon bg-warning bg-opacity-10 text-warning me-3"><i class="bi bi-calendar-x"></i></div>
+                    <div>
+                        <h6 class="text-muted small mb-0">SKT Riskli / Geçen</h6>
+                        <h2 class="fw-bold mb-0" style="color: #f0ad4e;">@ViewBag.ExpiryCount</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card search-card mb-5 p-2">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                        <input type="text" name="keyword" value="@ViewBag.Keyword" class="form-control border-start-0 ps-0"
+                               placeholder="Ürün adı veya marka...">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-filter"></i></span>
+                        <select name="category" class="form-select border-start-0">
+                            <option value="">Tüm Kategoriler</option>
+                            <option value="Temel Gıda"
+                                    selected="@(ViewBag.SelectedCategory == "Temel Gıda" ? "selected" : null)">Temel Gıda
+                            </option>
+                            <option value="Atıştırmalıklar"
+                                    selected="@(ViewBag.SelectedCategory == "Atıştırmalıklar" ? "selected" : null)">
+                                Atıştırmalıklar</option>
+                                <option value="İçecekler"
+                                        selected="@(ViewBag.SelectedCategory == "İçecekler" ? "selected" : null)">İçecekler</option>
+                                <option value="Temizlik Ürünleri"
+                                        selected="@(ViewBag.SelectedCategory == "Temizlik Ürünleri" ? "selected" : null)">Temizlik
+                                    Ürünleri</option>
+                                    <option value="Kişisel Bakım"
+                                            selected="@(ViewBag.SelectedCategory == "Kişisel Bakım" ? "selected" : null)">Kişisel Bakım
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-gazi-navy w-100 py-2">Filtrele</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="table-container mb-5">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="thead-gazi">
+                        <tr>
+                            <th class="ps-4">Görsel / Ürün</th>
+                            <th>Kategori & Tedarikçi</th>
+                            <th>Stok & Raf No</th>
+                            <th>Son Kullanma Tarihi (SKT)</th>
+                            <th>Fiyat (Alış / Satış)</th>
+                            <th class="text-center">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center">
+                                        @if (p.ImageData != null)
+                                        {
+                                            <img src="/Product/Image/@p.Id" class="product-img me-3 shadow-sm border">
+                                        }
+                                        else
+                                        {
+                                            <div
+                                                class="product-img bg-light d-flex align-items-center justify-content-center me-3 border text-muted">
+                                                <i class="bi bi-image"></i>
+                                            </div>
+                                        }
+                                        <div>
+                                            <div class="fw-bold text-dark">@p.Name</div>
+                                            <small class="text-muted">@p.Brand</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="category-badge mb-1 shadow-sm">@p.Category</span><br>
+                                    <small class="text-muted"><i class="bi bi-truck me-1"></i>@p.Supplier</small>
+                                </td>
+                                <td>
+                                    <span
+                                        class="stock-badge @(p.Quantity <= p.CriticalStockLevel ? "bg-danger" : "bg-success") text-white shadow-sm">
+                                        @p.Quantity Adet
+                                    </span>
+                                    <div class="small text-muted mt-1">
+                                        <i class="bi bi-grid-3x3 me-1"></i>Raf: @p.ShelfNumber
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (p.ExpirationDate.HasValue)
+                                    {
+                                        <span
+                                            class="@(p.ExpirationDate.Value < DateTime.Now ? "text-danger fw-bold" : p.ExpirationDate.Value < DateTime.Now.AddDays(15) ? "text-warning fw-bold" : "")">
+                                            @p.ExpirationDate.Value.ToString("dd-MM-yyyy")
+                                            @(p.ExpirationDate.Value < DateTime.Now ? "(Geçti)" : "")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">Belirtilmedi</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="price-text">
+                                        <span class="text-muted small">Alış:</span> @p.PurchasePrice ₺<br>
+                                        <span class="fw-bold text-navy"><span class="small fw-normal">Satış:</span> @p.SalePrice
+                                            ₺</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        @if (Context.Session.GetString("Role") == "ADMIN")
+                                        {
+                                            <div class="btn-group">
+                                                <a asp-action="Detail" asp-route-id="@p.Id" class="btn btn-sm btn-outline-info border-0"
+                                                       title="Detay">
+                                                    <i class="bi bi-info-circle fs-5"></i>
+                                                </a>
+                                                <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary border-0"
+                                                       title="Düzenle">
+                                                    <i class="bi bi-pencil-square fs-5"></i>
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-outline-danger border-0"
+                                                       onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?')" title="Sil">
+                                                    <i class="bi bi-trash fs-5"></i>
+                                                </a>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <a asp-action="Detail" asp-route-id="@p.Id" class="btn btn-sm btn-outline-info border-0"
+                                                   title="Detay">
+                                                <i class="bi bi-info-circle fs-5"></i>
+                                            </a>
+                                            <div class="mt-1">
+                                                <span class="badge bg-light text-muted fw-normal" style="font-size: 0.7rem;">Görüntüleme
+                                                    Modu</span>
+                                                </div>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        @if (!Model.Any())
+                        {
+                            <div class="text-center py-5">
+                                <i class="bi bi-box-seam display-1 text-light"></i>
+                                <p class="mt-3 text-muted">Aradığınız kriterlerde bir ürün bulunamadı.</p>
+                            </div>
+                        }
+                    </div>

@@ -1,0 +1,111 @@
+﻿@model ProductManagement.Models.Product
+@{
+    ViewData["Title"] = "Ürün Detay";
+}
+
+<div class="row mb-4">
+    <div class="col">
+        <h2 class="fw-bold" style="color: var(--gazi-navy);">Ürün Detayları</h2>
+    </div>
+    <div class="col-auto">
+        <a href="/Product/Index" class="btn btn-outline-secondary px-4 shadow-sm">
+            <i class="bi bi-arrow-left me-2"></i> Listeye Dön
+        </a>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0" style="border-radius: 15px;">
+    <div class="card-body p-4 p-md-5">
+        <div class="row g-5">
+            <div class="col-md-5 text-center">
+                @if (Model.ImageData != null)
+                {
+                    <img src="/Product/Image/@Model.Id" class="img-fluid rounded shadow-sm"
+                         style="max-height: 400px; object-fit: contain;" />
+                }
+                else
+                {
+                    <div
+                        class="bg-light rounded d-flex align-items-center justify-content-center h-100 min-vh-50 shadow-sm border">
+                        <i class="bi bi-image text-muted" style="font-size: 5rem;"></i>
+                    </div>
+                }
+            </div>
+            
+            <div class="col-md-7">
+                <h3 class="fw-bold mb-1" style="color: var(--gazi-navy);">@Model.Name</h3>
+                <h5 class="text-muted mb-4">@Model.Brand</h5>
+                
+                <div class="mb-4">
+                    <span class="badge bg-primary me-2 px-3 py-2">@Model.Category</span>
+                    <span
+                        class="badge @(Model.Quantity <= Model.CriticalStockLevel ? "bg-danger" : "bg-success") px-3 py-2">
+                        Stok: @Model.Quantity
+                    </span>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="p-3 bg-light rounded border">
+                            <small class="text-muted d-block mb-1">Satış Fiyatı</small>
+                            <h4 class="mb-0 text-success fw-bold">@Model.SalePrice ₺</h4>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 bg-light rounded border">
+                            <small class="text-muted d-block mb-1">Alış Fiyatı</small>
+                            <h4 class="mb-0 text-secondary fw-bold">@Model.PurchasePrice ₺</h4>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <ul class="list-group list-group-flush rounded border">
+                            <li
+                                class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                                <span class="text-muted">Tedarikçi</span>
+                                <span class="fw-bold text-end">@Model.Supplier</span>
+                            </li>
+                            <li
+                                class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                                <span class="text-muted">Raf No</span>
+                                <span class="fw-bold">@Model.ShelfNumber</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <ul class="list-group list-group-flush rounded border">
+                            <li
+                                class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                                <span class="text-muted">Kritik Stok</span>
+                                <span class="fw-bold">@Model.CriticalStockLevel</span>
+                            </li>
+                            <li
+                                class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                                <span class="text-muted">Son K. Tarihi</span>
+                                <span
+                                    class="fw-bold @(Model.ExpirationDate.HasValue && Model.ExpirationDate.Value < DateTime.Now.AddDays(15) ? "text-danger" : "")">
+                                    @(Model.ExpirationDate.HasValue ? Model.ExpirationDate.Value.ToShortDateString() :
+                  "Tanımsız")
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-5 d-flex gap-3">
+                    @if (Context.Session.GetString("Role") == "ADMIN")
+                    {
+                        <a href="/Product/Edit/@Model.Id" class="btn btn-warning px-4 py-2 shadow-sm fw-bold">
+                            <i class="bi bi-pencil-square me-2"></i> Düzenle
+                        </a>
+                        <a href="/Product/Delete/@Model.Id" class="btn btn-danger px-4 py-2 shadow-sm fw-bold"
+                               onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?')">
+                            <i class="bi bi-trash me-2"></i> Sil
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

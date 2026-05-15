@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gazi Market | Stok Takip Sistemi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+            :root {
+                --gazi-navy: #003366;
+                --gazi-turquoise: #40E0D0;
+                --gazi-white: #ffffff;
+            }
+
+            body {
+                font-family: 'Poppins', sans-serif;
+                background-color: #f4f7f6;
+            }
+
+            .navbar {
+                background-color: var(--gazi-navy) !important;
+                border-bottom: 4px solid var(--gazi-turquoise);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar-brand {
+                font-weight: 600;
+                font-size: 1.5rem;
+                color: var(--gazi-white) !important;
+            }
+
+            .navbar-brand i {
+                color: var(--gazi-turquoise);
+                margin-right: 10px;
+            }
+
+            .stat-card {
+                border: none;
+                border-radius: 15px;
+                background: var(--gazi-white);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+                transition: transform 0.3s ease;
+            }
+
+            .stat-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .stat-icon {
+                font-size: 2rem;
+                padding: 10px;
+                border-radius: 12px;
+                margin-bottom: 10px;
+            }
+
+            .search-card {
+                border: none;
+                border-radius: 15px;
+                background: var(--gazi-white);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            }
+
+            .btn-gazi-primary {
+                background-color: var(--gazi-turquoise);
+                color: var(--gazi-navy);
+                font-weight: 600;
+                border: none;
+                transition: all 0.3s;
+            }
+
+            .btn-gazi-primary:hover {
+                background-color: #36c9ba;
+                transform: translateY(-2px);
+                color: var(--gazi-navy);
+            }
+
+            .btn-gazi-navy {
+                background-color: var(--gazi-navy);
+                color: var(--gazi-white);
+                border: none;
+            }
+
+            .table-container {
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                background: white;
+            }
+
+            .thead-gazi {
+                background-color: var(--gazi-navy);
+                color: var(--gazi-white);
+            }
+
+            .product-img {
+                width: 60px;
+                height: 60px;
+                object-fit: cover;
+                border-radius: 10px;
+                border: 2px solid #eee;
+            }
+
+            .stock-badge {
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-size: 0.85rem;
+                font-weight: 600;
+            }
+
+            .category-badge {
+                background-color: var(--gazi-navy);
+                color: var(--gazi-turquoise);
+                border: 1px solid var(--gazi-turquoise);
+                padding: 6px 14px;
+                border-radius: 8px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                display: inline-block;
+            }
+
+            .price-text {
+                font-size: 0.9rem;
+            }
+
+            .skt-warning {
+                color: #d9534f;
+                font-weight: 600;
+                background-color: rgba(217, 83, 79, 0.1);
+                padding: 2px 5px;
+                border-radius: 4px;
+            }
+
+            .form-control:focus,
+            .form-select:focus {
+                border-color: var(--gazi-turquoise);
+                box-shadow: 0 0 0 0.25rem rgba(64, 224, 208, 0.25);
+            }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container-fluid px-5">
+            <a class="navbar-brand" asp-area="" asp-controller="Product" asp-action="Index">
+                <i class="bi bi-shop"></i> GAZİ MARKET
+            </a>
+            <div class="d-flex align-items-center">
+                <i class="bi bi-person-circle me-2 fs-5" style="color: var(--gazi-turquoise);"></i>
+                <span class="text-white me-3 fw-bold">@Context.Session.GetString("Username")</span>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="btn btn-outline-light btn-sm px-3 shadow-sm">Güvenli Çıkış</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <div class="container-fluid px-5">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

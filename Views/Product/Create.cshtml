@@ -1,0 +1,88 @@
+﻿@model ProductManagement.Models.Product
+@{
+    ViewData["Title"] = "Yeni Ürün";
+}
+
+<div class="container-fluid px-5">
+    <div class="row align-items-center mb-4">
+        <div class="col">
+            <h2 class="fw-bold" style="color: var(--gazi-navy);">Yönetim Paneli & Dashboard</h2>
+            <p class="text-muted">Sisteme yeni bir ürün tanımlayın.</p>
+        </div>
+        <div class="col-auto">
+            <a href="/Product/Index" class="btn btn-outline-secondary px-4 shadow-sm">
+                <i class="bi bi-arrow-left me-2"></i> Listeye Dön
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0" style="border-radius: 15px;">
+        <div class="card-body p-4 p-md-5">
+            <form method="post" enctype="multipart/form-data">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-muted">Ürün Adı</label>
+                        <input type="text" name="Name" class="form-control" required placeholder="Örn: Süzme Peynir" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-muted">Marka</label>
+                        <input type="text" name="Brand" class="form-control" placeholder="Örn: Sütaş" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold text-muted">Kategori</label>
+                        <select name="Category" class="form-select">
+                            <option value="Temel Gıda">Temel Gıda</option>
+                            <option value="Atıştırmalıklar">Atıştırmalıklar</option>
+                            <option value="İçecekler">İçecekler</option>
+                            <option value="Temizlik Ürünleri">Temizlik Ürünleri</option>
+                            <option value="Kişisel Bakım">Kişisel Bakım</option>
+                            <option value="Diğer">Diğer</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold text-muted">Tedarikçi</label>
+                        <input type="text" name="Supplier" class="form-control" placeholder="Tedarikçi firma" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold text-muted">Stok Adedi</label>
+                        <input type="number" name="Quantity" class="form-control" required min="0" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold text-muted">Kritik Stok Seviyesi</label>
+                        <input type="number" name="CriticalStockLevel" class="form-control" required min="0" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold text-muted">Raf Numarası</label>
+                        <input type="text" name="ShelfNumber" class="form-control" placeholder="Örn: A-1" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold text-muted">Son Kullanma Tarihi</label>
+                        <input type="date" name="ExpirationDate" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-muted">Alış Fiyatı (₺)</label>
+                        <input type="number" name="PurchasePrice" step="0.01" class="form-control" required min="0" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-muted">Satış Fiyatı (₺)</label>
+                        <input type="number" name="SalePrice" step="0.01" class="form-control" required min="0" />
+                    </div>
+
+                    <div class="col-12 mt-4">
+                        <label class="form-label fw-bold text-muted">Ürün Görseli</label>
+                        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                    </div>
+
+                    <div class="col-12 text-end mt-5">
+                        <button type="submit" class="btn btn-gazi-primary px-5 py-2 shadow-sm">
+                            <i class="bi bi-save me-2"></i> Kaydet
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

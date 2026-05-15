@@ -1,0 +1,117 @@
+﻿@model ProductManagement.Models.Product
+@{
+    ViewData["Title"] = "Ürün Düzenle";
+}
+
+<div class="container-fluid px-5">
+    <div class="row align-items-center mb-4">
+        <div class="col">
+            <h2 class="fw-bold" style="color: var(--gazi-navy);">Ürün Düzenle</h2>
+            <p class="text-muted">@Model.Name ürününün bilgilerini güncelleyin.</p>
+        </div>
+        <div class="col-auto">
+            <a href="/Product/Index" class="btn btn-outline-secondary px-4 shadow-sm">
+                <i class="bi bi-arrow-left me-2"></i> Listeye Dön
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0" style="border-radius: 15px;">
+        <div class="card-body p-4 p-md-5">
+            <form method="post" enctype="multipart/form-data">
+                <input type="hidden" name="Id" value="@Model.Id" />
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-muted">Ürün Adı</label>
+                        <input type="text" name="Name" value="@Model.Name" class="form-control" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-muted">Marka</label>
+                        <input type="text" name="Brand" value="@Model.Brand" class="form-control" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold text-muted">Kategori</label>
+                        <select name="Category" class="form-select">
+                            <option value="Temel Gıda" selected="@(Model.Category == "Temel Gıda" ? "selected" : null)">
+                                Temel Gıda</option>
+                                <option value="Atıştırmalıklar"
+                                        selected="@(Model.Category == "Atıştırmalıklar" ? "selected" : null)">Atıştırmalıklar
+                                </option>
+                                <option value="İçecekler" selected="@(Model.Category == "İçecekler" ? "selected" : null)">
+                                    İçecekler</option>
+                                    <option value="Temizlik Ürünleri"
+                                            selected="@(Model.Category == "Temizlik Ürünleri" ? "selected" : null)">Temizlik
+                                        Ürünleri</option>
+                                        <option value="Kişisel Bakım"
+                                                selected="@(Model.Category == "Kişisel Bakım" ? "selected" : null)">Kişisel Bakım
+                                        </option>
+                                        <option value="Diğer" selected="@(Model.Category == "Diğer" ? "selected" : null)">Diğer
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold text-muted">Tedarikçi</label>
+                                    <input type="text" name="Supplier" value="@Model.Supplier" class="form-control" />
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold text-muted">Stok Adedi</label>
+                                    <input type="number" name="Quantity" value="@Model.Quantity" class="form-control" required
+                                           min="0" />
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold text-muted">Kritik Stok Seviyesi</label>
+                                    <input type="number" name="CriticalStockLevel" value="@Model.CriticalStockLevel"
+                                           class="form-control" required min="0" />
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold text-muted">Raf Numarası</label>
+                                    <input type="text" name="ShelfNumber" value="@Model.ShelfNumber" class="form-control" />
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold text-muted">Son Kullanma Tarihi</label>
+                                    <input type="date" name="ExpirationDate"
+                                           value="@(Model.ExpirationDate.HasValue ? Model.ExpirationDate.Value.ToString("yyyy-MM-dd") : "")"
+                                           class="form-control" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-muted">Alış Fiyatı (₺)</label>
+                                    <input type="number" name="PurchasePrice" step="0.01" value="@Model.PurchasePrice.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                           class="form-control" required min="0" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-muted">Satış Fiyatı (₺)</label>
+                                    <input type="number" name="SalePrice" step="0.01" value="@Model.SalePrice.ToString(System.Globalization.CultureInfo.InvariantCulture)" class="form-control"
+                                           required min="0" />
+                                </div>
+
+                                <div class="col-12 mt-4">
+                                    <label class="form-label fw-bold text-muted mb-2">Mevcut Görsel</label>
+                                    <div class="mb-3 p-3 bg-light rounded text-center border">
+                                        @if (Model.ImageData != null)
+                                        {
+                                            <img src="/Product/Image/@Model.Id" class="img-thumbnail" style="max-height: 150px;" />
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted"><i class="bi bi-image" style="font-size: 2rem;"></i><br>Görsel
+                                                Yok</span>
+                                            }
+                                        </div>
+
+                                        <label class="form-label fw-bold text-muted">Ürün Görseli (Gücellemek İçin)</label>
+                                        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                                    </div>
+
+                                    <div class="col-12 text-end mt-5">
+                                        <button type="submit" class="btn btn-warning px-5 py-2 shadow-sm text-dark fw-bold">
+                                            <i class="bi bi-pencil-square me-2"></i> Güncelle
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
